@@ -154,6 +154,11 @@ int32_t data_api_get_max_life(DataAPI *data_api, uint16_t index) {
 
 // Get the current battery percentage (this is an estimate of the exact value)
 uint8_t data_api_get_battery_percent(DataAPI *data_api) {
+#ifdef PBL_PLATFORM_EMERY
+  // Emery reports an accurate fine-grained percent; use the OS value directly
+  // instead of interpolating within the classic hardware's 10% steps.
+  int32_t percent = battery_state_service_peek().charge_percent;
+#else
   // calculate exact percent
   int32_t percent = data_api->data_pt_percents[0] +
     (time(NULL) - data_api->data_pt_epochs[0]) / data_api->charge_rate;
@@ -165,6 +170,7 @@ uint8_t data_api_get_battery_percent(DataAPI *data_api) {
   } else if (percent <= battery_state.charge_percent - 10) {
     percent = battery_state.charge_percent - 9;
   }
+#endif
   if (percent > 100) {
     percent = 100;
   } else if (percent < 1) {

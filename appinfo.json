@@ -5,7 +5,7 @@
   "companyName": "Ycleptic Studios",
   "versionLabel": "2.1",
   "sdkVersion": "3",
-  "targetPlatforms": ["aplite", "basalt", "chalk", "diorite"],
+  "targetPlatforms": ["aplite", "basalt", "chalk", "diorite", "emery"],
   "watchapp": {
     "watchface": false
   },
